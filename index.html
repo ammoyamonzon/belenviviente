@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <meta name="description" content="Belén Viviente en Villarrubia de Santiago. 27 de diciembre de 2026 a las 17:30 h. Muy pronto, más información.">
+  <title>Muy pronto estaremos llegando a Belén</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night: #080f1b;
+      --gold: #c4a878;
+      --cream: #eee5d4;
+      --muted: #a7a7a5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 42%, #192a3a 0%, #101c2a 40%, #080f1b 100%);
+      color: var(--cream);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars { width: 100%; height: 100%; }
+
+    .star {
+      fill: #e9d8b7;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .12; transform: scale(.65); }
+      50% { opacity: .9; transform: scale(1.35); }
+    }
+
+    .drifter {
+      fill: #e9d8b7;
+      animation: drift var(--speed) ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0); opacity: .2; }
+      to { transform: translate(var(--move-x), var(--move-y)); opacity: .85; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 22px 38px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 23px;
+    }
+
+    .star-container {
+      width: 90px;
+      height: 90px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-bottom: 13px;
+    }
+
+    .halo {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(207,174,113,.18), transparent 70%);
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(.85); opacity: .5; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .orbit {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border: 1px solid rgba(196,168,120,.25);
+      border-radius: 50%;
+      animation: rotate 22s linear infinite;
+    }
+
+    .orbit::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e9d4a9;
+      box-shadow: 0 0 10px #d8b979;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .main-star {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 10px rgba(230,196,132,.5));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    h1 {
+      font-size: clamp(39px, 7vw, 65px);
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: .3px;
+    }
+
+    .headline {
+      color: #d7bb8b;
+      font-size: clamp(39px, 7vw, 65px);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-top: 3px;
+    }
+
+    .subtitle {
+      color: #b7b7b4;
+      font-size: 20px;
+      font-weight: 300;
+      margin-top: 16px;
+      letter-spacing: .3px;
+    }
+
+    .separator {
+      width: 1px;
+      height: 35px;
+      background: linear-gradient(transparent, var(--gold), transparent);
+      margin: 25px auto;
+    }
+
+    .event-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: 11px;
+      margin-bottom: 13px;
+    }
+
+    .date {
+      color: var(--cream);
+      font-size: clamp(36px, 7vw, 53px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .time {
+      color: #d7bb8b;
+      font-size: 29px;
+      margin-top: 6px;
+      font-weight: 300;
+    }
+
+    .place {
+      color: #d8d1c5;
+      font-size: 21px;
+      margin-top: 10px;
+      letter-spacing: .5px;
+    }
+
+    .event-name {
+      font-size: 29px;
+      color: var(--cream);
+      font-weight: 400;
+      margin-top: 7px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 3.5vw, 27px);
+      margin: 27px auto 8px;
+      width: 100%;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 48px;
+    }
+
+    .countdown-value {
+      color: #eee5d4;
+      font-size: clamp(30px, 6.5vw, 45px);
+      font-weight: 300;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .countdown-separator {
+      color: #a98d61;
+      font-size: 22px;
+      font-weight: 300;
+      margin-top: -13px;
+      opacity: .65;
+    }
+
+    .event-line {
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+      margin: 19px auto;
+      opacity: .7;
+    }
+
+    .more {
+      color: var(--gold);
+      font-size: 19px;
+      letter-spacing: .3px;
+    }
+
+    .footer {
+      margin-top: 33px;
+      color: #777e88;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 480px) {
+      .content { padding: 34px 18px; }
+      .eyebrow { font-size: 10px; letter-spacing: 3px; }
+      .subtitle { font-size: 18px; }
+      .separator { margin: 21px auto; }
+      .countdown { gap: 8px; }
+      .countdown-item { min-width: 43px; }
+      .countdown-label { font-size: 8px; letter-spacing: 1px; }
+      .footer { margin-top: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cielo estrellado SVG -->
+  <div class="sky" aria-hidden="true">
+    <svg class="stars" xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <circle id="s" r="1.4"/>
+        <circle id="b" r="2"/>
+      </defs>
+
+      <g>
+        <use href="#s" x="65" y="80" class="star" style="--duration:4s;--delay:0s"/>
+        <use href="#b" x="180" y="160" class="star" style="--duration:5s;--delay:1s"/>
+        <use href="#s" x="330" y="65" class="star" style="--duration:3s;--delay:2s"/>
+        <use href="#s" x="475" y="145" class="star" style="--duration:6s;--delay:1s"/>
+        <use href="#b" x="640" y="75" class="star" style="--duration:4s;--delay:2s"/>
+        <use href="#s" x="820" y="150" class="star" style="--duration:5s;--delay:0s"/>
+        <use href="#s" x="950" y="65" class="star" style="--duration:4s;--delay:2s"/>
+
+        <use href="#b" x="110" y="300" class="star" style="--duration:5s;--delay:1s"/>
+        <use href="#s" x="280" y="360" class="star" style="--duration:4s;--delay:2s"/>
+        <use href="#s" x="420" y="250" class="star" style="--duration:6s;--delay:0s"/>
+        <use href="#b" x="740" y="310" class="star" style="--duration:5s;--delay:3s"/>
+        <use href="#s" x="900" y="380" class="star" style="--duration:3s;--delay:1s"/>
+
+        <use href="#s" x="55" y="510" class="star" style="--duration:5s;--delay:2s"/>
+        <use href="#b" x="220" y="600" class="star" style="--duration:4s;--delay:0s"/>
+        <use href="#s" x="380" y="530" class="star" style="--duration:6s;--delay:1s"/>
+        <use href="#s" x="610" y="630" class="star" style="--duration:4s;--delay:3s"/>
+        <use href="#b" x="830" y="550" class="star" style="--duration:5s;--delay:1s"/>
+        <use href="#s" x="960" y="650" class="star" style="--duration:4s;--delay:2s"/>
+
+        <use href="#s" x="120" y="790" class="star" style="--duration:5s;--delay:1s"/>
+        <use href="#b" x="290" y="900" class="star" style="--duration:4s;--delay:2s"/>
+        <use href="#s" x="470" y="820" class="star" style="--duration:6s;--delay:0s"/>
+        <use href="#s" x="690" y="920" class="star" style="--duration:4s;--delay:3s"/>
+        <use href="#b" x="850" y="810" class="star" style="--duration:5s;--delay:1s"/>
+        <use href="#s" x="960" y="950" class="star" style="--duration:3s;--delay:2s"/>
+      </g>
+
+      <g>
+        <circle cx="150" cy="220" r="1.7" class="drifter"
+          style="--speed:9s;--delay:0s;--move-x:30px;--move-y:45px"/>
+        <circle cx="780" cy="200" r="1.5" class="drifter"
+          style="--speed:12s;--delay:1s;--move-x:-35px;--move-y:25px"/>
+        <circle cx="350" cy="700" r="1.8" class="drifter"
+          style="--speed:11s;--delay:2s;--move-x:25px;--move-y:-40px"/>
+        <circle cx="900" cy="730" r="1.5" class="drifter"
+          style="--speed:10s;--delay:1s;--move-x:-25px;--move-y:-35px"/>
+        <circle cx="520" cy="120" r="1.4" class="drifter"
+          style="--speed:13s;--delay:3s;--move-x:20px;--move-y:35px"/>
+        <circle cx="100" cy="880" r="1.5" class="drifter"
+          style="--speed:14s;--delay:0s;--move-x:35px;--move-y:-25px"/>
+      </g>
+    </svg>
+  </div>
+
+  <main class="content">
+    <p class="eyebrow">Una historia está a punto de comenzar</p>
+
+    <div class="star-container" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="orbit"></div>
+      <svg class="main-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 0 L58 42 L100 50 L58 58 L50 100 L42 58 L0 50 L42 42Z"
+              fill="#e7ce9d"/>
+        <circle cx="50" cy="50" r="5" fill="#fff5dc"/>
+      </svg>
+    </div>
+
+    <h1>Muy pronto estaremos</h1>
+    <p class="headline">llegando a Belén</p>
+
+    <p class="subtitle">Una noche, una historia, una Navidad especial.</p>
+
+    <div class="separator"></div>
+
+    <p class="event-label">Nuestra cita</p>
+    <p class="date">27 de diciembre</p>
+    <p class="time">17:30 h</p>
+    <p class="place">Villarrubia de Santiago</p>
+    <p class="event-name">Belén Viviente</p>
+
+    <!-- Cuenta atrás hasta el 27 de diciembre de 2026, 17:30 hora peninsular -->
+    <div class="countdown" id="countdown" aria-label="Cuenta atrás para el Belén Viviente">
+      <div class="countdown-item">
+        <span class="countdown-value" id="days">00</span>
+        <span class="countdown-label">Días</span>
+      </div>
+      <span class="countdown-separator">:</span>
+      <div class="countdown-item">
+        <span class="countdown-value" id="hours">00</span>
+        <span class="countdown-label">Horas</span>
+      </div>
+      <span class="countdown-separator">:</span>
+      <div class="countdown-item">
+        <span class="countdown-value" id="minutes">00</span>
+        <span class="countdown-label">Minutos</span>
+      </div>
+      <span class="countdown-separator">:</span>
+      <div class="countdown-item">
+        <span class="countdown-value" id="seconds">00</span>
+        <span class="countdown-label">Segundos</span>
+      </div>
+    </div>
+
+    <p class="event-line"></p>
+    <p class="more" id="countdown-message">Estamos trabajando en ello.</p>
+    <p class="subtitle">Muy pronto, más información.</p>
+
+    <div class="footer">Una Navidad para recordar</div>
+  </main>
+
+  <script>
+    // Fecha del evento: 27 de diciembre de 2026 a las 17:30, hora peninsular española.
+    const eventDate = new Date("2026-12-27T17:30:00+01:00").getTime();
+
+    const elements = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      message: document.getElementById("countdown-message")
+    };
+
+    function updateCountdown() {
+      const distance = eventDate - Date.now();
+
+      if (distance <= 0) {
+        elements.days.textContent = "00";
+        elements.hours.textContent = "00";
+        elements.minutes.textContent = "00";
+        elements.seconds.textContent = "00";
+        elements.message.textContent =
+          "¡Ha llegado el momento de encontrarnos en Belén!";
+        clearInterval(countdownInterval);
+        return;
+      }
+
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+
+      elements.days.textContent = String(days).padStart(2, "0");
+      elements.hours.textContent = String(hours).padStart(2, "0");
+      elements.minutes.textContent = String(minutes).padStart(2, "0");
+      elements.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const countdownInterval = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
